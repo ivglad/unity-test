@@ -1,0 +1,3 @@
+ALTER TABLE "work_entries" ADD CONSTRAINT "work_entries_performer_full_name_max_length_chk" CHECK (char_length("work_entries"."performer_full_name") <= 160);--> statement-breakpoint
+ALTER TABLE "work_types" ADD CONSTRAINT "work_types_name_max_length_chk" CHECK (char_length("work_types"."name") <= 120);--> statement-breakpoint
+ALTER TABLE "work_types" ADD CONSTRAINT "work_types_unit_max_length_chk" CHECK (char_length("work_types"."unit") <= 24);

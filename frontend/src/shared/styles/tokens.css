@@ -1,0 +1,26 @@
+:root {
+  --app-color-canvas: #0b111c;
+  --app-color-surface: #111b2b;
+  --app-color-surface-elevated: #162339;
+  --app-color-surface-muted: #18253a;
+  --app-color-surface-subtle: #1e2e47;
+  --app-color-foreground: #e8eef7;
+  --app-color-muted: #9bb0cc;
+  --app-color-border: #2a3a57;
+  --app-color-border-strong: #35517b;
+  --app-color-primary: #3aa0ff;
+  --app-color-primary-soft: rgba(58, 160, 255, 0.18);
+  --app-color-primary-hover: #2f8fe8;
+  --app-color-primary-foreground: #f5f9ff;
+  --app-color-danger: #dc4f5f;
+  --app-color-danger-soft: rgba(220, 79, 95, 0.2);
+  --app-color-danger-hover: #c53e4d;
+  --app-color-overlay: rgba(3, 8, 14, 0.72);
+  --app-radius-md: 12px;
+  --app-radius-lg: 18px;
+  --app-shadow: 0 16px 36px rgba(3, 8, 14, 0.45);
+  --app-motion-fast: 120ms;
+  --app-motion-base: 180ms;
+  --app-motion-slow: 260ms;
+  --app-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

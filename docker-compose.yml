@@ -1,0 +1,119 @@
+name: ${DOCKER_PROJECT_NAME:-unity-test}
+
+services:
+  nginx:
+    image: ${DOCKER_PROJECT_NAME:-unity-test}-nginx:dev
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: docker/nginx/Dockerfile
+      args:
+        NGINX_ENV: dev
+    env_file:
+      - ./.env
+    ports:
+      - ${HOST_PORT:-38080}:80
+    depends_on:
+      frontend:
+        condition: service_started
+      backend:
+        condition: service_healthy
+    networks:
+      - unity
+
+  frontend:
+    image: ${DOCKER_PROJECT_NAME:-unity-test}-frontend:dev
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: docker/frontend/Dockerfile
+      target: development
+    env_file:
+      - ./.env
+    environment:
+      NODE_ENV: development
+      VITE_APP_NAME: ${VITE_APP_NAME:-Журнал работ}
+    command: npm run dev --workspace frontend
+    volumes:
+      - ./:/workspace
+      - root_node_modules:/workspace/node_modules
+      - frontend_node_modules:/workspace/frontend/node_modules
+    networks:
+      - unity
+
+  backend:
+    image: ${DOCKER_PROJECT_NAME:-unity-test}-backend:dev
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: docker/backend/Dockerfile
+      target: development
+    env_file:
+      - ./.env
+    environment:
+      NODE_ENV: development
+      PORT: ${PORT:-3000}
+    command: sh -c "npm run db:migrate --workspace backend && npm run dev
+      --workspace backend"
+    volumes:
+      - ./:/workspace
+      - root_node_modules:/workspace/node_modules
+      - backend_node_modules:/workspace/backend/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then((response) => { if
+            (!response.ok) process.exit(1) }).catch(() => process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - unity
+
+  db:
+    image: ${DOCKER_PROJECT_NAME:-unity-test}-db:dev
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: docker/db/Dockerfile
+    env_file:
+      - ./.env
+    environment:
+      POSTGRES_DB: ${DB_NAME:-unity_test}
+      POSTGRES_USER: ${DB_USER:-unity_test}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-unity_test}
+    ports:
+      - ${DB_PORT:-5432}:5432
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "pg_isready",
+          "-U",
+          "${DB_USER:-unity_test}",
+          "-d",
+          "${DB_NAME:-unity_test}",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - unity
+
+volumes:
+  root_node_modules:
+  frontend_node_modules:
+  backend_node_modules:
+  db_data:
+
+networks:
+  unity:

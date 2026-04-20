@@ -1,0 +1,32 @@
+export const WORK_JOURNAL_MESSAGES = {
+  bodyMustBeObject: 'Тело запроса должно быть объектом',
+  patchPayloadMustIncludeField: 'Запрос на изменение должен содержать хотя бы одно поле',
+  sortMustBeWorkDate: 'Параметр сортировки должен быть workDate:asc или workDate:desc',
+  dateRangeInvalid: 'Дата начала не может быть позже даты окончания',
+  volumeMustBeNumber: 'Объём должен быть числом',
+  volumeMustBeGreaterThanZero: 'Объём должен быть больше 0',
+  volumeMaxScale: 'Объём поддерживает не более 3 знаков после запятой',
+  workTypeWasNotCreated: 'Не удалось создать вид работ',
+  workEntryWasNotCreated: 'Не удалось создать запись журнала',
+  workEntryNotFound: 'Запись журнала не найдена',
+  workTypeNotFound: 'Вид работ не найден',
+  workTypeNameExists: 'Вид работ с таким названием уже существует',
+  cannotDeleteUsedWorkType: 'Нельзя удалить вид работ, который используется в записях журнала',
+  invalidDate: 'Некорректная дата',
+  dateMustBeIso: 'Дата должна быть в формате YYYY-MM-DD',
+  idMustBeUuid: 'Идентификатор должен быть корректным UUID',
+  fieldMustBeString: 'Поле должно быть строкой',
+  fieldRequired: 'Поле обязательно',
+  fieldTooLong: 'Поле превышает допустимую длину',
+} as const
+
+export const WORK_JOURNAL_FIELD_LABELS = {
+  id: 'Идентификатор',
+  workDate: 'Дата выполнения',
+  dateFrom: 'Дата от',
+  dateTo: 'Дата до',
+  workTypeId: 'Идентификатор вида работ',
+  performerFullName: 'Исполнитель',
+  name: 'Название',
+  unit: 'Единица измерения',
+} as const
